@@ -35,6 +35,19 @@ const treatments = [
 function App() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedTreatment, setSelectedTreatment] = useState("");
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  const openBooking = (treatment = "") => {
+    setSelectedTreatment(treatment);
+    setBookingSubmitted(false);
+    setBookingOpen(true);
+  };
+
+  const closeBooking = () => {
+    setBookingOpen(false);
+    setBookingSubmitted(false);
+  };
 
   return (
     <div className="app">
@@ -45,6 +58,7 @@ function App() {
       <header className="navbar">
         <a href="#home" className="logo">
           <span className="logo-mark">D</span>
+
           <span>
             <strong>DELUXE</strong>
             <small>MEDSPA & WELLNESS</small>
@@ -54,19 +68,34 @@ function App() {
         <button
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
         >
           ☰
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#home">Home</a>
-          <a href="#experience">Experience</a>
-          <a href="#treatments">Treatments</a>
-          <a href="#about">About</a>
+          <a href="#home" onClick={() => setMenuOpen(false)}>
+            Home
+          </a>
+
+          <a href="#experience" onClick={() => setMenuOpen(false)}>
+            Experience
+          </a>
+
+          <a href="#treatments" onClick={() => setMenuOpen(false)}>
+            Treatments
+          </a>
+
+          <a href="#about" onClick={() => setMenuOpen(false)}>
+            About
+          </a>
 
           <button
             className="nav-button"
-            onClick={() => setBookingOpen(true)}
+            onClick={() => {
+              openBooking();
+              setMenuOpen(false);
+            }}
           >
             Book a Visit
           </button>
@@ -93,7 +122,7 @@ function App() {
             <div className="hero-actions">
               <button
                 className="primary-button"
-                onClick={() => setBookingOpen(true)}
+                onClick={() => openBooking()}
               >
                 Book an Appointment ↗
               </button>
@@ -114,8 +143,13 @@ function App() {
 
           <div className="hero-image">
             <div className="image-card">
-              <div className="image-glow" />
-              <div className="image-leaf">◜</div>
+              <img
+                src="/images/spa-room.jpg"
+                alt="Relaxing spa treatment room"
+                className="image-photo"
+              />
+
+              <div className="image-overlay" />
 
               <div className="image-label">
                 THE DELUXE
@@ -126,6 +160,7 @@ function App() {
 
             <div className="floating-card">
               <span>01</span>
+
               <strong>
                 Relaxation
                 <br />
@@ -138,6 +173,7 @@ function App() {
         <section className="trust-strip">
           <div>
             <strong>01</strong>
+
             <span>
               Premium wellness
               <br />
@@ -147,6 +183,7 @@ function App() {
 
           <div>
             <strong>02</strong>
+
             <span>
               Thoughtful care
               <br />
@@ -156,6 +193,7 @@ function App() {
 
           <div>
             <strong>03</strong>
+
             <span>
               Magodo's private
               <br />
@@ -181,7 +219,9 @@ function App() {
           <div className="experience-grid">
             <article className="experience-card dark">
               <span>01</span>
+
               <h3>Arrive</h3>
+
               <p>
                 Step away from the noise and into a calm, private environment.
               </p>
@@ -189,7 +229,9 @@ function App() {
 
             <article className="experience-card">
               <span>02</span>
+
               <h3>Restore</h3>
+
               <p>
                 Choose a treatment that meets what your body and mind need
                 today.
@@ -198,7 +240,9 @@ function App() {
 
             <article className="experience-card sand">
               <span>03</span>
+
               <h3>Renew</h3>
+
               <p>
                 Leave refreshed, lighter and ready to carry the calm with you.
               </p>
@@ -210,6 +254,7 @@ function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">TREATMENTS</p>
+
               <h2>
                 Choose your <em>reset.</em>
               </h2>
@@ -237,7 +282,9 @@ function App() {
                     {treatment.duration} · {treatment.price}
                   </span>
 
-                  <button onClick={() => setBookingOpen(true)}>
+                  <button
+                    onClick={() => openBooking(treatment.name)}
+                  >
                     Book ↗
                   </button>
                 </div>
@@ -248,6 +295,12 @@ function App() {
 
         <section className="feature">
           <div className="feature-visual">
+            <img
+              src="/images/facial-treatment.jpg"
+              alt="Facial treatment at a spa"
+              className="feature-photo"
+            />
+
             <div className="feature-circle">
               YOUR
               <br />
@@ -275,7 +328,7 @@ function App() {
 
             <button
               className="outline-button"
-              onClick={() => setBookingOpen(true)}
+              onClick={() => openBooking()}
             >
               Plan your visit ↗
             </button>
@@ -306,11 +359,13 @@ function App() {
               9:00 AM – 7:00 PM
             </p>
 
-            <a href="tel:+2348084611176">+234 808 461 1176</a>
+            <a href="tel:+2348084611176">
+              +234 808 461 1176
+            </a>
 
             <button
               className="primary-button"
-              onClick={() => setBookingOpen(true)}
+              onClick={() => openBooking()}
             >
               Book a Visit ↗
             </button>
@@ -321,6 +376,7 @@ function App() {
       <footer>
         <div className="footer-logo">
           <span className="logo-mark">D</span>
+
           <div>
             <strong>DELUXE</strong>
             <small>MEDSPA & WELLNESS</small>
@@ -335,7 +391,7 @@ function App() {
       {bookingOpen && (
         <div
           className="modal-background"
-          onClick={() => setBookingOpen(false)}
+          onClick={closeBooking}
         >
           <div
             className="booking-modal"
@@ -343,90 +399,137 @@ function App() {
           >
             <button
               className="close-button"
-              onClick={() => setBookingOpen(false)}
+              onClick={closeBooking}
+              aria-label="Close booking form"
             >
               ×
             </button>
 
-            <p className="eyebrow">BOOK YOUR VISIT</p>
+            {!bookingSubmitted ? (
+              <>
+                <p className="eyebrow">BOOK YOUR VISIT</p>
 
-            <h2>
-              Reserve your <em>reset.</em>
-            </h2>
+                <h2>
+                  Reserve your <em>reset.</em>
+                </h2>
 
-            <p className="modal-description">
-              Choose a treatment and preferred time. We'll confirm your
-              appointment.
-            </p>
+                <p className="modal-description">
+                  Choose a treatment and preferred time. We'll confirm your
+                  appointment.
+                </p>
 
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                alert(
-                  "Demo booking received. In the real website, this would be sent to Deluxe."
-                );
-                setBookingOpen(false);
-              }}
-            >
-              <label>
-                Treatment
-                <select required>
-                  <option value="">Select a treatment</option>
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    setBookingSubmitted(true);
+                  }}
+                >
+                  <label>
+                    Treatment
 
-                  {treatments.map((treatment) => (
-                    <option key={treatment.name}>
-                      {treatment.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                    <select
+                      required
+                      value={selectedTreatment}
+                      onChange={(event) =>
+                        setSelectedTreatment(event.target.value)
+                      }
+                    >
+                      <option value="">
+                        Select a treatment
+                      </option>
 
-              <div className="form-row">
-                <label>
-                  Date
-                  <input type="date" required />
-                </label>
+                      {treatments.map((treatment) => (
+                        <option
+                          key={treatment.name}
+                          value={treatment.name}
+                        >
+                          {treatment.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-                <label>
-                  Preferred time
-                  <select required>
-                    <option value="">Choose time</option>
-                    <option>9:00 AM</option>
-                    <option>11:00 AM</option>
-                    <option>1:00 PM</option>
-                    <option>3:00 PM</option>
-                    <option>5:00 PM</option>
-                  </select>
-                </label>
+                  <div className="form-row">
+                    <label>
+                      Date
+                      <input type="date" required />
+                    </label>
+
+                    <label>
+                      Preferred time
+
+                      <select required>
+                        <option value="">
+                          Choose time
+                        </option>
+
+                        <option>9:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>1:00 PM</option>
+                        <option>3:00 PM</option>
+                        <option>5:00 PM</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div className="form-row">
+                    <label>
+                      Name
+                      <input
+                        placeholder="Your name"
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      Phone
+                      <input
+                        placeholder="080..."
+                        required
+                      />
+                    </label>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="primary-button full-width"
+                  >
+                    Request Appointment ↗
+                  </button>
+                </form>
+
+                <p className="whatsapp-note">
+                  Prefer WhatsApp?{" "}
+                  <a
+                    href="https://wa.me/2348084611176"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Chat with Deluxe
+                  </a>
+                </p>
+              </>
+            ) : (
+              <div className="booking-success">
+                <div className="success-mark">✓</div>
+
+                <h2>
+                  Request <em>received.</em>
+                </h2>
+
+                <p>
+                  Thank you. Your appointment request has been received.
+                  Deluxe will contact you to confirm your visit.
+                </p>
+
+                <button
+                  className="primary-button"
+                  onClick={closeBooking}
+                >
+                  Done
+                </button>
               </div>
-
-              <div className="form-row">
-                <label>
-                  Name
-                  <input placeholder="Your name" required />
-                </label>
-
-                <label>
-                  Phone
-                  <input placeholder="080..." required />
-                </label>
-              </div>
-
-              <button className="primary-button full-width">
-                Request Appointment ↗
-              </button>
-            </form>
-
-            <p className="whatsapp-note">
-              Prefer WhatsApp?{" "}
-              <a
-                href="https://wa.me/2348084611176"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Chat with Deluxe
-              </a>
-            </p>
+            )}
           </div>
         </div>
       )}
