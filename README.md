@@ -1,29 +1,16 @@
-# Deluxe Medspa & Wellness Center Demo
+# React + Vite
 
-Client-specific concept website built for outreach.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Run locally
+Currently, two official plugins are available:
 
-```bash
-npm install
-npm run dev
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Build for deployment
+## React Compiler
 
-```bash
-npm run build
-```
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Then deploy the generated `dist` folder to Vercel, Netlify, Cloudflare Pages, etc.
+## Expanding the Oxlint configuration
 
-## Important
-
-This is a sales/demo prototype. Appointment submission is simulated in the frontend and does not create a real booking.
-
-Public business details used in the demo:
-- 20B Adekunle Banjo Street, Magodo GRA Phase 2, Lagos
-- +234 808 461 1176
-- Tuesday–Sunday, 9:00 AM–7:00 PM
-
-Some treatment prices in the prototype are illustrative placeholders and should be replaced with confirmed prices before any real deployment.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
